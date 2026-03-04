@@ -1,0 +1,40 @@
+# Goal Description
+
+The goal is to fix any incomplete parts of the HTML and JS files (the provided files appear complete, so I will ensure they are fully functional), add a feature to the contact form to allow clients to attach a photo of their body or InBody scan, and add a feature allowing the coach to share a trainee's schedule.
+
+## Proposed Changes
+
+### UI / Form Changes
+#### [MODIFY] [index.html](file:///d:/PROGRAMING/FRONT.END/files_1/index.html)
+- Add a file input field to the contact form underneath the injury section.
+  - The input will accept images (`accept="image/*"`).
+  - Add associated labels and translations using data keys (e.g., `lbl_photo`, `ph_photo`).
+
+### JavaScript Logic Updates
+#### [MODIFY] [app.js](file:///d:/PROGRAMING/FRONT.END/files_1/app.js)
+- Update translations (`T` object) to include text for the new photo attachment field for both English and Arabic.
+- Update `submitForm` function:
+  - Currently, the form uses a `mailto:` link to send an email with the form details. `mailto:` links do not support file attachments directly due to browser security restrictions.
+  - I will inform the user in the "Your email app should have opened..." message that they need to manually attach the photo to the email before sending. I will also add a note to the email body mentioning that a photo is attached.
+- Add "Share Schedule" functionality:
+  - Update translations with a label for the "Share Schedule" button (e.g., `btn_share`).
+  - Add a button calling `shareSchedule(c.id)` to each client's card inside `renderTracker`, visible to the coach.
+  - Create the `shareSchedule(id)` function. This function will compile the client's current week schedule and, if defined, their specific workout plans into a readable text format. It will then use the Web Share API (`navigator.share`) if available, or fallback to copying the text directly to the clipboard (`navigator.clipboard.writeText`). Alert the user of success.
+
+### Styling Updates
+#### [MODIFY] [style.css](file:///d:/PROGRAMING/FRONT.END/files_1/style.css)
+- Style the new file input to match the existing form fields.
+- Style the new "Share Schedule" button in the client card.
+
+## Verification Plan
+
+### Manual Verification
+1.  Open `index.html` in a browser.
+2.  Navigate to the contact form.
+3.  Verify the new file input field is present and styled correctly.
+4.  Fill out the form and attach a photo.
+5.  Click "Send My Details" and verify the mailto link opens with the correct body text, including the note about the attached photo. Verify the success message instructs the user to attach the photo.
+6.  Log in as a coach.
+7.  Verify the "Share Schedule" button appears on client cards.
+8.  Click the button and ensure the constructed text contains the correct schedule information. Verify it either opens the native share sheet or copies the text directly to the clipboard.
+9.  Switch the language to Arabic and verify the new translations are applied.
